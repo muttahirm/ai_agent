@@ -41,6 +41,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install openai python-dotenv
+python -m pip install fastmcp
 ```
 
 The virtual environment only needs to be created once. Activate it with `source .venv/bin/activate` whenever you open a new terminal for this project.
@@ -66,7 +67,44 @@ python 01_single_prompt/hello_ai.py
 python 02_add_assistant/assistant.py
 ```
 
-In VS Code, select the project's `.venv` interpreter with **Python: Select Interpreter** so Pylance can resolve `openai` and `dotenv`.
+In VS Code, select the project's `.venv` interpreter with **Python: Select Interpreter** so Pylance can resolve `openai`, `dotenv`, and `fastmcp`.
+
+## 6. Install project dependencies
+
+The core dependencies used by the lessons are:
+
+- `openai` - Sends chat requests through the Ollama-compatible API.
+- `python-dotenv` - Loads values from `.env`.
+- `numpy` - Supports vector and similarity operations in the RAG examples.
+- `fastmcp` - Provides the MCP server and client framework used in the MCP lesson.
+
+Install all of them in the active virtual environment:
+
+```bash
+python -m pip install openai python-dotenv numpy fastmcp
+```
+
+The virtual environment should remain active for all Python commands.
+
+## 7. Run the project lessons
+
+Run an example from the project root:
+
+```bash
+python 01_single_prompt/hello_ai.py
+python 02_add_assistant/assistant.py
+python 03_add_memory/assistant.py
+python 08_first_ai_agent/assistant.py
+```
+
+For test scripts, run them from the project root so imports and relative paths resolve correctly:
+
+```bash
+python 07_rag/test_retriever.py
+python 08_first_ai_agent/test_planner.py
+```
+
+The `09_mcp` folder is the MCP lesson area. It is ready for MCP server, client, and agent implementation. Do not run it as a finished application until `mcp_server.py` and `mcp_client.py` contain their MCP setup.
 
 ## Troubleshooting
 
