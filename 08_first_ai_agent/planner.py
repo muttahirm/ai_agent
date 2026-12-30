@@ -44,4 +44,13 @@ def choose_tool(user_request):
         ]
     )
 
-    return response.choices[0].message.content.strip()
+    tool = response.choices[0].message.content.lower().strip()
+
+    print(f"tool in planner : {tool}")
+
+    available_tools = {"get_current_time", "roll_dice", "generate_password", "none"}
+
+    if tool in available_tools:
+        return tool
+
+    return "none"
